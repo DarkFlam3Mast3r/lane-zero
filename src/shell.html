@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#442f59">
+<!--page-meta-->
+<meta name="description" content="七月零日，星期八。放学后的教室里，课桌泡在水中，旧电视还在播放一座空无一人的泳馆。">
+<title>第零泳道 · 星期八　｜　LANE ZERO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle fill='%23ec482e' cx='24' cy='24' r='21'/%3E%3Ccircle fill='%23f6f6dc' cx='24' cy='24' r='12'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#fffbe7;--sea:#13445b;--red:#d34a32;--l:max(28px,env(safe-area-inset-left));--r:max(28px,env(safe-area-inset-right));--t:max(24px,env(safe-area-inset-top));--b:max(23px,env(safe-area-inset-bottom));--song:"Songti SC","STSong","Source Han Serif SC","SimSun",serif;--mono:Consolas,"SFMono-Regular","Courier New",monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#pool,#backup{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;user-select:none;background:#123263;color:white}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}button{font:inherit;background:transparent;color:inherit;margin:0;border:0;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:5px}
+#pool{display:block;touch-action:none;cursor:grab;outline:none}
+#pool.point{cursor:pointer}#pool.down{cursor:grabbing}.inTransit #pool{cursor:default}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#ecffff;transition:opacity 1.14s ease;pointer-events:none;background:radial-gradient(ellipse at 52% 126%,#dd885f 0%,#724a66 46%,#271e42 105%);z-index:30}
+#opening{inset:0;position:absolute;width:100%;height:100%;object-fit:cover;opacity:.66;filter:saturate(.89) brightness(.89);z-index:-1}
+#load h1,#load span,#load small{text-shadow:0 1px 7px #041f3d,0 3px 28px #03274b}
+#load:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#07264d52,transparent 46%);z-index:-1}
+#load h1{font:400 clamp(24px,3.1vw,43px)/1.4 var(--song);margin:22px 0 12px;letter-spacing:.33em;padding-left:.33em}
+#load span{font:11px var(--mono);letter-spacing:.42em;opacity:.73}
+#load svg{margin:auto;width:56px;height:41px;animation:breath 2.6s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:translateY(-3px);opacity:.8}50%{transform:translateY(3px);opacity:1}}
+#load small{font:12px/2 var(--song);position:absolute;bottom:8%;left:50%;transform:translateX(-50%);letter-spacing:.21em;white-space:nowrap}
+body.ok #load{opacity:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.58;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease;z-index:5;background:linear-gradient(to bottom,rgba(2,22,49,.27) 0%,transparent 14%,transparent 81%,rgba(3,24,43,.33) 100%)}
+body.ok:not(.clean):not(.inTransit):not(.playing) #hud,body.ok:not(.clean) #hud:focus-within{opacity:1}
+#hud button{pointer-events:auto}
+#hud button,#hud .shade,#present,#toast,#say{text-shadow:0 1px 4px #082049ae,0 0 14px #08204966}
+#hud svg,#present svg{filter:drop-shadow(0 1px 3px #0029579c)}
+#hud button{transition:transform .25s,color .25s,background .25s}
+#hud button:hover,#present button:hover{color:var(--paper);transform:translateY(-1px);background:#0a2f4c4d}
+#hud button:active{transform:scale(.94)}
+#mark{position:absolute;left:var(--l);top:var(--t);display:flex;align-items:center;gap:13px}
+#mark svg{width:36px;height:36px}
+#mark b{font:600 21px/1.38 var(--song);letter-spacing:.206em;display:block;margin-right:-.18em}
+#mark i{font:10px/1.3 var(--mono);letter-spacing:.327em;display:block;margin-top:3px;font-style:normal}
+#buttons{display:flex;position:absolute;top:var(--t);right:var(--r);padding:3px 6px;gap:3px;align-items:center;background:#0635533d;border:1px solid #ecfaff47;border-radius:26px;backdrop-filter:blur(12px) saturate(118%)}
+#buttons button,#present button,.circle{height:36px;width:36px;border-radius:50%;display:inline-grid;place-items:center;position:relative}
+#buttons button:after{content:attr(aria-label);position:absolute;top:122%;white-space:nowrap;font-size:11px;color:white;padding:6px 10px;border-radius:6px;background:#0d3548cd;opacity:0;transition:opacity .2s;pointer-events:none;letter-spacing:.04em}
+@media(hover:hover){#buttons button:hover:after{opacity:1;transition-delay:.42s}}
+#rain.on{background:#ecffff3d;box-shadow:inset 0 0 0 1px #e8fbff69}#sound .wave,#sound.play .mute,#pause .playicon,#pause.still .pauseicon{display:none}
+#sound.play .wave,#pause.still .playicon{display:block}
+#views,#other,#present{display:flex;align-items:center;gap:8px;position:fixed;bottom:var(--b)}
+#views{left:var(--l);gap:4px;font:600 14px/1.2 var(--song);letter-spacing:.13em}
+#viewName{padding:6px 10px 6px 12px;white-space:nowrap}
+#num{font:12px var(--mono);letter-spacing:.07em;opacity:.91;margin-right:1px}
+.circle{border:1px solid #ffffff80;background:#082e4b38;backdrop-filter:blur(8px)}
+.circle svg{width:17px}
+#other{right:var(--r);gap:9px}
+#other button{height:37px;padding:0 14px 0 11px;display:inline-flex;align-items:center;gap:7px;border-radius:25px;font-size:13px;letter-spacing:.08em;background:#0627444d;border:1px solid #def6ff75;backdrop-filter:blur(10px)}
+#other svg{width:18px}
+#hint,#say,#toast{position:fixed;z-index:7;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0}
+#hint{bottom:calc(var(--b) + 10px);font-size:12px;letter-spacing:.165em;text-shadow:0 1px 5px #002248,0 0 8px #123254;background:linear-gradient(90deg,transparent,#0b395237 15%,#0b395237 85%,transparent);padding:5px 32px;white-space:nowrap;transition:opacity 1.5s}
+#hint.seen{opacity:.95}
+#say{bottom:12.5%;padding:14px 46px;font:500 clamp(17px,1.6vw,25px)/1.6 var(--song);letter-spacing:.123em;background:radial-gradient(ellipse at center,#0a1b35b3,transparent 71%);transition:opacity .53s;white-space:nowrap;max-width:100%}
+#say:not(:empty),#toast.up{opacity:1}
+#toast{font-size:12px;letter-spacing:.11em;top:14%;padding:7px 15px;background:#0527428f;color:#fffefa;border-radius:30px;transition:opacity .32s;backdrop-filter:blur(7px)}
+body.clean #hud button,.playing #hud button,.inTransit #hud button{pointer-events:none}
+#present{right:var(--r);z-index:12;pointer-events:none;opacity:0;transition:opacity .4s;font-size:12px}
+#present button{border:1px solid #efefde85;background:#092a4780;backdrop-filter:blur(8px)}#progress{padding:4px 6px;border-radius:16px;background:#092a4759}
+.playing:not(.clean) #present,.inTransit:not(.clean) #present{pointer-events:auto;opacity:1}
+#hint.off{display:none}
+dialog{border:0;padding:0;background:none;overflow:visible;width:min(458px,calc(100% - 32px));max-height:calc(100dvh - 30px);color:var(--sea);box-shadow:0 20px 80px #051a3a63}
+dialog::backdrop{background:#011b32a3;backdrop-filter:blur(5px)}
+#guide{overflow-y:auto;overscroll-behavior:contain;background:#f8f4de;border-radius:4px}
+.stub{background:#0b597c;color:#fffbe7;display:flex;gap:13px;align-items:center;padding:21px 25px}
+.stub>svg{width:36px;height:36px}
+.stub b{font:600 19px var(--song);letter-spacing:.182em}
+.stub small{display:block;font:10px var(--mono);letter-spacing:.24em;margin-top:4px}
+#dismiss{display:grid;place-items:center;width:35px;height:35px;position:absolute;top:17px;right:14px}
+.sheet{padding:18px 27px 20px;background:repeating-linear-gradient(0deg,transparent 0 22px,#0d67700a 22px 23px)}
+.sheet h2{font:700 26px var(--song);letter-spacing:.18em;margin:1px 0 12px}
+.sheet p{font-size:13px;margin:8px 0 16px;line-height:1.82;letter-spacing:.046em}
+.sheet em{color:#a1392d;font-style:normal;font-weight:700}
+.sheet nav{display:flex;gap:7px;padding:8px 0 11px}
+.sheet nav button{border-radius:3px;border:1px solid #1449636e;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 0;flex:1;font-size:14px}
+.sheet nav svg{width:17px}
+.sheet nav button.selected{color:#fffeeb;background:#0b597c;border-color:#0b597c}
+.shortcuts{display:grid;grid-template-columns:max-content 1fr;gap:9px 17px;margin-top:9px;font-size:12px;line-height:1.4}
+.shortcuts b{font:600 13px/1.4 var(--mono)}
+.stubfoot{display:flex;gap:12px;align-items:center;border-top:2px dashed #42708580;padding:16px 26px 17px;color:#11415e}
+.stubfoot span{font:12px var(--mono);letter-spacing:.158em;margin-right:auto}
+#backIn{border:1.5px solid var(--red);border-radius:4px;transform:rotate(-2deg);letter-spacing:.17em;color:#ad3927;padding:7px 12px;font:700 14px var(--song)}
+#blurStill{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(23px) brightness(.53);transform:scale(1.15)}
+#backup{object-fit:contain;object-position:50% center;background:transparent}
+@media(max-aspect-ratio:1/1){
+ body #still button{display:block;margin:.45em auto 0;font-size:14px;padding:7px 10px}
+ body #still{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+#still{position:fixed;inset:auto 0 0;text-align:center;padding:17px 19px;background:#032845b5;letter-spacing:.12em;color:#fef9e6;font-size:13px;line-height:1.7}
+#still button{margin-left:1em;text-decoration:underline}
+@media(max-width:930px){#hint{bottom:calc(var(--b) + 59px)}}
+@media(max-width:700px),(max-height:490px){
+ :root{--l:max(13px,env(safe-area-inset-left));--r:max(13px,env(safe-area-inset-right));--t:max(14px,env(safe-area-inset-top));--b:max(15px,env(safe-area-inset-bottom))}
+ #mark{gap:7px}#mark svg{width:27px;height:27px}#mark b{font-size:16px;letter-spacing:.14em}#mark i{font-size:8px;letter-spacing:.22em}
+ #buttons{gap:0;padding:1px 3px}#buttons button{width:33px;height:33px}#buttons svg{width:19px}
+ .shortcuts{display:none}.sheet{padding:16px 21px 9px}.sheet p{margin-bottom:10px}
+ #num{display:none}#viewName{font-size:13px;padding:4px 6px;letter-spacing:.058em}
+ #hint{font-size:11px;padding:4px 12px;letter-spacing:.12em}#say{font-size:16px;white-space:normal;width:93%;padding:12px}
+ #other button{padding:0 11px;font-size:12px}#other{gap:6px}#other #tour{padding:0;width:37px;justify-content:center}#tour span{display:none}
+ #views .circle{width:33px;height:33px}
+}
+@media(max-width:448px){#buttons button{width:32px}#mark>svg{display:none}}
+@media(max-width:368px){#buttons #full{display:none}#buttons{gap:0}}
+@media(max-width:339px){#buttons button{width:30px}#buttons #full{display:none}#mark b{font-size:14px}#other button{padding:0 8px}#views{gap:1px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+ <defs>
+ <symbol id="seal" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.4" stroke-width="1.4"/><path d="M5 23q3.7-4 7.4 0t7.6 0 7.5 0 7.5 0M8 28q2.6-3 6 0t6 0 6 0 6 0M14 17a6 6 0 1 1 12 0"/><path d="M20 6v2m-9 2 1.5 1.5M29 10l-1.5 1.5"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol>
+ <symbol id="set" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M12 3v3m7-1-1.6 2M5 5l1.6 2M2 10l1.8 1M22 10l-1.8 1M6.5 16a5.5 5.5 0 1 1 11 0"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 1 1-11-11 8 8 0 0 0 11 11M18 3v6m-3-3h6"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15L19 12z"/></symbol>
+ </defs>
+</svg>
+<canvas id="pool" tabindex="0" aria-label="第零泳道，放学后的教室。拖动环顾，点旧电视进入泳馆，点楼梯回到教室。按问号查看操作。"></canvas>
+<img id="blurStill" hidden alt="">
+<img id="backup" alt="漂在云海上的游泳池，一尾巨大的金鱼从红色电话亭上方经过。" hidden>
+<div id="still" hidden>当前浏览器未能开启 WebGL 2，正在展示场景剧照。<button id="swapStill">下一张</button></div>
+<div id="load"><img alt="" id="opening" fetchpriority="high"><svg viewBox="0 0 40 40"><use href="#seal"/></svg><h1>第零泳道</h1><span>L A N E　 Z E R O</span><small>三年二班　·　七月零日　·　星期八</small></div>
+<div id="hud">
+ <div id="mark" class="shade"><svg viewBox="0 0 40 40"><use href="#seal"/></svg><div><b id="place">七月零日</b><i id="stamp">1999.07.00</i></div></div>
+ <div id="buttons">
+  <button id="sound" aria-label="开启音效 · M" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3z"/><path class="wave" d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+  <button id="time" aria-label="变换时间 · T"><svg viewBox="0 0 24 24"><use href="#sun"/></svg></button>
+  <button id="rain" aria-label="让雨倒流 · G" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5.3 12.3A4.4 4.4 0 1 1 7 3.8a5.4 5.4 0 0 1 10.2 2.7h.8a3.3 3.3 0 0 1 .2 6H16M6 20v-4m12 4v-4m-6 6V10m-3 3 3-3 3 3"/></svg></button>
+  <button id="pause" aria-label="暂停 · 空格"><svg viewBox="0 0 24 24"><path class="pauseicon" d="M8 5v14M16 5v14" stroke-width="2.5"/><use class="playicon" href="#play"/></svg></button>
+  <button id="photo" aria-label="保存画面 · P"><svg viewBox="0 0 24 24"><path d="M3.7 7.1H7l1.9-2.7h6.2L17 7.1h3.3A1.7 1.7 0 0 1 22 8.8v9.5a1.7 1.7 0 0 1-1.7 1.7H3.7A1.7 1.7 0 0 1 2 18.3V8.8a1.7 1.7 0 0 1 1.7-1.7Z"/><circle cx="12" cy="13" r="4.15"/></svg></button>
+  <button id="full" aria-label="全屏 · F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M9 20H4v-5m16 0v5h-5"/></svg></button>
+  <button id="help" aria-label="入场券 · ?"><svg viewBox="0 0 24 24"><path d="M3 5.75h18v4a2.3 2.3 0 0 0 0 4.5v4H3v-4a2.3 2.3 0 0 0 0-4.5ZM15 6v2m0 3v2m0 3v2"/></svg></button>
+ </div>
+ <div id="views">
+  <button id="prev" class="circle" aria-label="上一个镜头"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#chev"/></svg></button>
+  <span id="viewName" class="shade"><span id="num">01　</span><span id="viewText">星期八</span></span>
+  <button id="next" class="circle" aria-label="下一个镜头"><svg viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+ </div>
+ <div id="hint">拖动环顾　·　试着点一下课桌上的旧电视</div>
+ <div id="other">
+  <button id="tour" aria-label="自动放映 55 秒"><svg viewBox="0 0 24 24"><use href="#play"/></svg><span>放映</span></button>
+  <button id="exit"><svg viewBox="0 0 24 24"><path d="M11 3H4v18h7M9 12h13m-5-5 5 5-5 5"/></svg><span>走进电视</span></button>
+ </div>
+</div>
+<div id="present"><span id="progress"></span><button id="cancel" aria-label="结束放映或穿行"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button></div>
+<div id="say" role="status"></div><div id="toast" role="status"></div>
+<dialog id="guide" aria-label="入场券与操作说明">
+ <div class="stub"><svg viewBox="0 0 40 40"><use href="#seal"/></svg><div><b>三年二班</b><small>AFTER SCHOOL　/　1999</small></div></div>
+ <button id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button>
+ <div class="sheet">
+  <h2>第零泳道</h2>
+  <p>七月零日，星期八。<br>放学铃响了很久，黑板上的约定还没擦掉。</p>
+  <p>拖动画面环顾，滚轮或双指缩放。点<em>黑板、气球和旧电视</em>，或看看左墙的全班合影。进了泳馆，试着接听电话，点雨云让雨倒流，再沿楼梯回到教室。</p>
+  <nav id="period"><button data-sky="0"><svg viewBox="0 0 24 24"><use href="#sun"/></svg>晴昼</button><button data-sky="1"><svg viewBox="0 0 24 24"><use href="#set"/></svg>晚霞</button><button data-sky="2"><svg viewBox="0 0 24 24"><use href="#moon"/></svg>星夜</button></nav>
+  <div class="shortcuts">
+   <b>← →　 /　W A S D</b><span>切换镜头　 /　小步移动</span>
+   <b>1 – 7　 /　G</b><span>按编号选镜头　 /　逆雨</span>
+   <b>T　 M　 Space</b><span>换时间　 音效　 暂停</span>
+   <b>F　 H　 P</b><span>全屏　 隐藏界面　 存图</span>
+   <b>V　 E　 R</b><span>放映　 穿行　 回到起点</span>
+  </div>
+ </div>
+ <div class="stubfoot"><span>№ 000　·　星期八</span><button id="backIn">回到梦里</button></div>
+</dialog>
+<div hidden><img alt="" id="noon" src="@asset(summer.png)"><img alt="" id="dusk" src="@asset(afterglow.png)"><img alt="" id="night" src="@asset(midnight.png)"></div>
+<!--
+原创场景 · 第零泳道
+Three.js
+/*copyright*/
+-->
+<script>
+const stills=['@asset(fallback-day.jpg)','@asset(fallback-sunset.jpg)','@asset(fallback-room.jpg)','@asset(fallback-night.jpg)','@asset(fallback-soda.jpg)','@asset(fallback-album.jpg)']
+const galleryOrder=[2,5,0,4,1,3]
+document.getElementById('opening').src=stills[galleryOrder[0]]
+function stillMode(msg){
+ window.failure=String(msg)
+ for(let id of ['pool','hud','present','say','toast','load'])document.getElementById(id).hidden=true
+ let backup=document.getElementById('backup'),backdrop=document.getElementById('blurStill'),n=0
+ backdrop.hidden=false
+ backup.hidden=false;document.getElementById('still').hidden=false
+ const descriptions=[backup.alt,'晚霞落进泳池。电话亭旁的白帘被风吹起。','星期八的教室，课桌浸在水里，旧电视播着夏天的泳池。','星空下，雨珠从泳池向上飞去。','云海边的汽水机。一瓶蜜桃汽水从取物口升到空中。','教室里的全班合影，三张照片上都是无人的泳池。']
+ const paint=()=>{
+   const frame=galleryOrder[n]
+   backup.alt=descriptions[frame];backup.src=stills[frame];backdrop.src=backup.src
+   document.getElementById('swapStill').textContent='下一张　'+(n+1)+' / '+galleryOrder.length
+   n=(n+1)%galleryOrder.length
+ }
+ paint();document.getElementById('swapStill').onclick=paint
+}
+window.addEventListener('error',e=>{if(!window.lane)stillMode(e.message||'加载失败')})
+;/*program*/
+</script></body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "lane-zero",
+  "version": "1.0.0",
+  "description": "第零泳道 · 星期八",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tools/verify.cjs",
+    "journey": "node tools/journey.cjs",
+    "discover": "node tools/discover.cjs",
+    "stills": "node build.cjs && node tools/proof.cjs ship && node build.cjs && node tools/proof.cjs extra && node build.cjs",
+    "film": "node tools/film.cjs final 1920 1080 60 55"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright-core": "1.55.0",
+    "three": "0.180.0"
+  }
+}
